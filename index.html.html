@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi CAT SKD CPNS — Telegram Mini App & Sertifikat PDF A4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #050a15;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.06); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+      transform: translateX(-100%);
+      animation: shimmerSweep 3.2s infinite;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sky-gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern selection:bg-sky-500 selection:text-slate-950">
+
+  <!-- Ambient Orbs -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-24 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse-glow"></div>
+    <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-indigo-500/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+          CAT
+        </div>
+        <div>
+          <span class="font-extrabold text-base tracking-tight text-white block leading-none">CAT SKD CPNS</span>
+          <span class="text-[11px] text-sky-400 font-semibold">@cat_skd_bot • Telegram Mini App</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#fitur" class="hover:text-sky-400 transition">Fitur Utama</a>
+        <a href="#formasi" class="hover:text-sky-400 transition">Formasi & Passing Grade</a>
+        <a href="#sertifikat" class="hover:text-sky-400 transition">Sertifikat PDF</a>
+        <a href="#cara-pakai" class="hover:text-sky-400 transition">Cara Pakai</a>
+        <a href="#faq" class="hover:text-sky-400 transition">FAQ</a>
+      </nav>
+
+      <a href="https://winme.id/jayaraya1/simulasi-cat-skd-cpns-persiapkan-dirimu-menjadi-asn" target="_blank" rel="noopener noreferrer"
+         class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm hover:brightness-110 transition shadow-lg shadow-amber-500/25">
+        Akses Sekarang →
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Content -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          TELEGRAM MINI APP • TANPA INSTAL APLIKASI TAMBAHAN
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.15]">
+          Simulasi Ujian <span class="gold-gradient-text">CAT SKD CPNS</span> Lengkap dengan <span class="sky-gradient-text">Sertifikat PDF A4</span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Persiapkan dirimu menghadapi Seleksi Kompetensi Dasar (<strong>TWK, TIU, TKP</strong>) dengan antarmuka CAT realistis, pengaturan <strong>5 jenis formasi &amp; nilai ambang batas</strong>, pembahasan kunci jawaban, serta sertifikat capaian berbingkai resmi langsung di Telegram.
+        </p>
+
+        <!-- Primary & Secondary CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <a href="https://winme.id/jayaraya1/simulasi-cat-skd-cpns-persiapkan-dirimu-menjadi-asn" target="_blank" rel="noopener noreferrer"
+             class="btn-shimmer w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 text-slate-950 font-extrabold text-base shadow-xl shadow-amber-500/25 hover:scale-[1.02] transition flex items-center justify-center gap-2.5">
+            <span>🚀 Dapatkan Akses Simulasi Sekarang</span>
+          </a>
+
+          <a href="#preview-interaktif"
+             class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-900/90 border border-slate-700 hover:border-sky-400 text-slate-200 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2">
+            <span>👁️ Coba Demo Soal</span>
+          </a>
+        </div>
+
+        <!-- Quick Stats Bar -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 max-w-xl mx-auto lg:mx-0">
+          <div class="glass-card rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-sky-400">110 Soal</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">TWK • TIU • TKP</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-400">5 Formasi</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Passing Grade Otomatis</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">PDF A4</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Sertifikat &amp; Pembahasan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Phone Mockup -->
+      <div id="preview-interaktif" class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[370px] animate-float">
+          <div class="rounded-[32px] p-3 bg-gradient-to-b from-slate-700/60 to-slate-900/90 border border-slate-700/80 shadow-2xl shadow-sky-500/10">
+            <div class="rounded-[24px] bg-[#070d19] p-4 border border-slate-800 space-y-3.5">
+              
+              <!-- Telegram Top Bar -->
+              <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="text-xs font-bold text-slate-200">@cat_skd_bot</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold">
+                  ⏱️ 98:42
+                </span>
+              </div>
+
+              <!-- Subtes Badge -->
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-400 text-[11px] font-extrabold">
+                  TWK • SOAL NO. 1 / 110
+                </span>
+                <span class="text-[11px] text-slate-400">Benar +5 • Salah 0</span>
+              </div>
+
+              <!-- Sample Question -->
+              <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed font-medium">
+                Seorang pejabat pengadaan barang ditawari komisi oleh vendor pemenang tender setelah kontrak ditandatangani. Sikap yang paling sesuai dengan nilai integritas adalah...
+              </p>
+
+              <!-- Interactive Demo Options -->
+              <div id="demo-options" class="space-y-2 text-xs">
+                <button onclick="selectDemoOpt(this, false)" class="demo-opt w-full text-left p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-sky-400/60 text-slate-300 transition">
+                  A. Menerima komisi karena tender sudah selesai sah
+                </button>
+                <button onclick="selectDemoOpt(this, true)" class="demo-opt w-full text-left p-2.5 rounded-xl bg-sky-500/15 border border-sky-400 text-sky-100 font-semibold transition">
+                  B. Menolak tegas &amp; melaporkan sebagai potensi gratifikasi
+                </button>
+                <button onclick="selectDemoOpt(this, false)" class="demo-opt w-full text-left p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-sky-400/60 text-slate-300 transition">
+                  C. Menerima lalu membagikannya kepada staf unit kerja
+                </button>
+              </div>
+
+              <div id="demo-feedback" class="text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-2.5">
+                ✅ <strong>Tepat (+5 Poin)!</strong> Gratifikasi yang berhubungan dengan jabatan wajib ditolak dan dilaporkan.
+              </div>
+
+              <!-- Mini Number Navigation -->
+              <div class="pt-1">
+                <div class="flex justify-between text-[10px] text-slate-400 mb-1.5">
+                  <span>Navigasi Nomor Soal CAT</span>
+                  <span class="text-emerald-400 font-semibold">Hijau = Terjawab</span>
+                </div>
+                <div class="grid grid-cols-10 gap-1 text-[10px] font-bold text-center">
+                  <span class="py-1 rounded bg-emerald-500/25 border border-emerald-500/50 text-emerald-200 ring-1 ring-sky-400">1</span>
+                  <span class="py-1 rounded bg-emerald-500/25 border border-emerald-500/50 text-emerald-200">2</span>
+                  <span class="py-1 rounded bg-emerald-500/25 border border-emerald-500/50 text-emerald-200">3</span>
+                  <span class="py-1 rounded bg-slate-900 border border-slate-800 text-slate-400">4</span>
+                  <span class="py-1 rounded bg-slate-900 border border-slate-800 text-slate-400">5</span>
+                  <span class="py-1 rounded bg-slate-900 border border-slate-800 text-slate-400">6</span>
+                  <span class="py-1 rounded bg-slate-900 border border-slate-800 text-slate-400">7</span>
+                  <span class="py-1 rounded bg-slate-900 border border-slate-800 text-slate-400">8</span>
+                  <span class="py-1 rounded bg-slate-900 border border-slate-800 text-slate-400">9</span>
+                  <span class="py-1 rounded bg-slate-900 border border-slate-800 text-slate-400">10</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FITUR UTAMA SECTION -->
+  <section id="fitur" class="py-20 px-4 sm:px-6 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-sky-400">FITUR LENGKAP APLIKASI</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">Dirancang Menyerupai Alur Ujian CAT Sesungguhnya</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Semua komponen latihan terintegrasi dalam satu Telegram Mini App ringan yang bisa dibuka kapan saja lewat ponsel maupun komputer.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 hover:border-sky-400/50 transition reveal">
+          <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl mb-4">
+            ⏱️
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">2 Mode Simulasi &amp; Timer Real-Time</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Pilih <strong>Standar Resmi SKD (110 soal: 30 TWK, 35 TIU, 45 TKP • 100 menit)</strong> atau <strong>Simulasi Cepat (22 soal • 20 menit)</strong> untuk latihan harian di sela kesibukan.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-amber-400/50 transition reveal">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl mb-4">
+            🎯
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">5 Jenis Formasi &amp; Passing Grade</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Ambang batas otomatis menyesuaikan pilihan formasi Anda: <strong>Umum, Cumlaude, Diaspora, Disabilitas,</strong> serta <strong>Putra/Putri Papua &amp; Kalimantan</strong>.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-emerald-400/50 transition reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-2xl mb-4">
+            🧭
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Navigasi Nomor Soal Interaktif</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Lompat ke nomor soal mana pun dengan mudah. Kotak navigasi menandai soal yang sudah dijawab (hijau) dan soal yang sedang aktif secara langsung.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-indigo-400/50 transition reveal">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-2xl mb-4">
+            📊
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Penilaian Subtes &amp; Pembahasan</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Skoring akurat sesuai bobot subtes (TWK &amp; TIU benar +5/salah 0; TKP skala 1–5) lengkap dengan <strong>pembahasan &amp; kunci jawaban</strong> setiap nomor.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-amber-400/50 transition reveal">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl mb-4">
+            📄
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Sertifikat Hasil Latihan PDF A4</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Unduh sertifikat PDF <em>landscape</em> berbingkai emas &amp; <em>navy</em> berisi nama peserta, formasi, rincian skor TWK/TIU/TKP/Total, status kelulusan, dan nomor seri unik.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-sky-400/50 transition reveal">
+          <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl mb-4">
+            📤
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Bagikan Skor ke Teman &amp; Grup</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Satu ketukan untuk membagikan tautan aplikasi <code>t.me/cat_skd_bot/catskd</code> beserta rekap skor ujian Anda ke teman maupun grup belajar Telegram.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMASI & PASSING GRADE TABLE -->
+  <section id="formasi" class="py-20 px-4 sm:px-6 border-t border-slate-800/70 bg-slate-950/50">
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-amber-400">STANDAR PENILAIAN</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">Pilihan Formasi &amp; Nilai Ambang Batas</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Sistem otomatis memvalidasi kelulusan <em>Passing Grade</em> berdasarkan jalur formasi yang Anda pilih di awal sesi.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-900/90 border-b border-slate-800 text-slate-300 text-xs uppercase tracking-wider">
+                <th class="py-4 px-5">Jenis Formasi</th>
+                <th class="py-4 px-4 text-center">TWK</th>
+                <th class="py-4 px-4 text-center">TIU</th>
+                <th class="py-4 px-4 text-center">TKP</th>
+                <th class="py-4 px-5 text-center">Total Minimal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-slate-200">
+              <tr class="hover:bg-sky-500/5 transition">
+                <td class="py-4 px-5 font-bold text-white">Formasi Umum</td>
+                <td class="py-4 px-4 text-center font-semibold text-sky-400">≥ 65</td>
+                <td class="py-4 px-4 text-center font-semibold text-sky-400">≥ 80</td>
+                <td class="py-4 px-4 text-center font-semibold text-sky-400">≥ 166</td>
+                <td class="py-4 px-5 text-center font-extrabold text-amber-400">311 (Wajib Semua)</td>
+              </tr>
+              <tr class="hover:bg-sky-500/5 transition">
+                <td class="py-4 px-5 font-bold text-white">Lulusan Terbaik (Cumlaude)</td>
+                <td class="py-4 px-4 text-center text-slate-400">Kumulatif</td>
+                <td class="py-4 px-4 text-center font-semibold text-sky-400">≥ 85</td>
+                <td class="py-4 px-4 text-center text-slate-400">Kumulatif</td>
+                <td class="py-4 px-5 text-center font-extrabold text-amber-400">≥ 311</td>
+              </tr>
+              <tr class="hover:bg-sky-500/5 transition">
+                <td class="py-4 px-5 font-bold text-white">Diaspora</td>
+                <td class="py-4 px-4 text-center text-slate-400">Kumulatif</td>
+                <td class="py-4 px-4 text-center font-semibold text-sky-400">≥ 85</td>
+                <td class="py-4 px-4 text-center text-slate-400">Kumulatif</td>
+                <td class="py-4 px-5 text-center font-extrabold text-amber-400">≥ 311</td>
+              </tr>
+              <tr class="hover:bg-sky-500/5 transition">
+                <td class="py-4 px-5 font-bold text-white">Penyandang Disabilitas</td>
+                <td class="py-4 px-4 text-center text-slate-400">Kumulatif</td>
+                <td class="py-4 px-4 text-center font-semibold text-sky-400">≥ 60</td>
+                <td class="py-4 px-4 text-center text-slate-400">Kumulatif</td>
+                <td class="py-4 px-5 text-center font-extrabold text-amber-400">≥ 286</td>
+              </tr>
+              <tr class="hover:bg-sky-500/5 transition">
+                <td class="py-4 px-5 font-bold text-white">Putra/Putri Papua &amp; Kalimantan</td>
+                <td class="py-4 px-4 text-center text-slate-400">Kumulatif</td>
+                <td class="py-4 px-4 text-center font-semibold text-sky-400">≥ 60</td>
+                <td class="py-4 px-4 text-center text-slate-400">Kumulatif</td>
+                <td class="py-4 px-5 text-center font-extrabold text-amber-400">≥ 286</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERTIFIKAT PREVIEW SECTION -->
+  <section id="sertifikat" class="py-20 px-4 sm:px-6 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center reveal">
+      
+      <!-- Certificate Visual Card -->
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl p-3 bg-gradient-to-br from-amber-400/30 via-slate-800 to-sky-500/20 border border-amber-400/30 shadow-2xl">
+          <div class="rounded-xl bg-[#fdfbf5] text-slate-900 p-5 sm:p-7 border-4 border-[#0f2448] relative">
+            <div class="border-2 border-amber-500 p-4 sm:p-5 text-center space-y-2.5">
+              <div class="text-[10px] font-extrabold tracking-widest text-amber-700 uppercase">
+                PROGRAM SIMULASI SELEKSI KOMPETENSI DASAR (SKD)
+              </div>
+              <div class="text-lg sm:text-2xl font-extrabold text-[#0f2448]">
+                SERTIFIKAT CAPAIAN SIMULASI SKD
+              </div>
+              <div class="w-24 h-0.5 bg-amber-500 mx-auto"></div>
+              <p class="text-[11px] text-slate-500">Diberikan secara resmi kepada peserta simulasi:</p>
+              <div class="text-base sm:text-xl font-extrabold text-[#0f2448] tracking-wide">
+                NAMA LENGKAP PESERTA
+              </div>
+              <div class="text-[11px] text-slate-600">
+                Formasi Umum • Standar Resmi (110 Soal)
+              </div>
+
+              <div class="grid grid-cols-4 gap-1.5 pt-2 text-[11px]">
+                <div class="bg-slate-100 border border-slate-300 rounded p-1.5">
+                  <div class="text-slate-500 text-[9px]">TWK</div>
+                  <div class="font-extrabold text-[#0f2448]">115 / 150</div>
+                </div>
+                <div class="bg-slate-100 border border-slate-300 rounded p-1.5">
+                  <div class="text-slate-500 text-[9px]">TIU</div>
+                  <div class="font-extrabold text-[#0f2448]">135 / 175</div>
+                </div>
+                <div class="bg-slate-100 border border-slate-300 rounded p-1.5">
+                  <div class="text-slate-500 text-[9px]">TKP</div>
+                  <div class="font-extrabold text-[#0f2448]">192 / 225</div>
+                </div>
+                <div class="bg-amber-100 border border-amber-400 rounded p-1.5">
+                  <div class="text-amber-800 text-[9px] font-bold">TOTAL</div>
+                  <div class="font-extrabold text-[#0f2448]">442 / 550</div>
+                </div>
+              </div>
+
+              <div class="mt-2 py-1.5 px-3 rounded bg-emerald-100 border border-emerald-500 text-emerald-800 text-[10px] font-extrabold">
+                STATUS: MEMENUHI NILAI AMBANG BATAS (PASSING GRADE)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-amber-400">DOKUMEN CAPAIAN LATIHAN</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Cetak Sertifikat Hasil Ujian PDF A4 Siap Simpan &amp; Bagikan
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Setiap selesai mengerjakan simulasi, Anda langsung dapat mengunduh <strong>Sertifikat Hasil Ujian SKD</strong> berformat <strong>PDF A4 Landscape</strong> yang rapi dan berwibawa untuk arsip progres belajar Anda.
+        </p>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li class="flex items-start gap-2.5">
+            <span class="text-amber-400 font-bold">✓</span>
+            <span>Bingkai ganda <em>navy</em> &amp; emas dengan ornamen sudut dan medali segel resmi.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-amber-400 font-bold">✓</span>
+            <span>Mencantumkan nama lengkap peserta, instansi target, formasi, dan tanggal ujian.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-amber-400 font-bold">✓</span>
+            <span>Tabel rincian skor TWK, TIU, TKP, Total Skor, serta status kelulusan ambang batas.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-amber-400 font-bold">✓</span>
+            <span>Dilengkapi nomor seri unik dan blok pengesahan elektronik.</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CARA MENGGUNAKAN -->
+  <section id="cara-pakai" class="py-20 px-4 sm:px-6 border-t border-slate-800/70 bg-slate-950/50">
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-sky-400">4 LANGKAH MUDAH</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">Cara Mulai Latihan di Telegram</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-2xl p-5 relative">
+          <div class="w-9 h-9 rounded-full bg-sky-500 text-slate-950 font-extrabold flex items-center justify-center text-sm mb-3">1</div>
+          <h3 class="font-bold text-white mb-1.5">Dapatkan Akses</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Klik tombol akses menuju halaman resmi WinMe untuk mendapatkan tautan langsung ke Telegram Mini App <strong>@cat_skd_bot</strong>.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 relative">
+          <div class="w-9 h-9 rounded-full bg-sky-500 text-slate-950 font-extrabold flex items-center justify-center text-sm mb-3">2</div>
+          <h3 class="font-bold text-white mb-1.5">Isi Data &amp; Formasi</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Masukkan nama lengkap untuk sertifikat, pilih jenis formasi SKD, serta pilih mode 110 soal atau 22 soal.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 relative">
+          <div class="w-9 h-9 rounded-full bg-sky-500 text-slate-950 font-extrabold flex items-center justify-center text-sm mb-3">3</div>
+          <h3 class="font-bold text-white mb-1.5">Kerjakan Soal CAT</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Jawab soal TWK, TIU, dan TKP sebelum <em>timer</em> habis menggunakan panel navigasi nomor soal yang tersedia.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 relative">
+          <div class="w-9 h-9 rounded-full bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-sm mb-3">4</div>
+          <h3 class="font-bold text-white mb-1.5">Unduh Sertifikat</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Lihat skor &amp; pembahasan, unduh Sertifikat PDF A4, lalu bagikan hasilnya ke teman atau grup belajar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="py-20 px-4 sm:px-6 border-t border-slate-800/70">
+    <div class="max-w-3xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-sky-400">PERTANYAAN UMUM</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Sering Ditanyakan (FAQ)</h2>
+      </div>
+
+      <div class="space-y-3.5">
+        <details class="glass-card rounded-2xl p-5 group" open>
+          <summary class="font-bold text-white cursor-pointer flex justify-between items-center list-none">
+            <span>Apakah harus menginstal aplikasi tambahan di HP?</span>
+            <span class="text-sky-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+            Tidak perlu. Aplikasi ini berjalan sebagai <strong>Telegram Mini App</strong> langsung di dalam aplikasi Telegram Android, iOS, maupun Telegram Desktop/Web.
+          </p>
+        </details>
+
+        <details class="glass-card rounded-2xl p-5 group">
+          <summary class="font-bold text-white cursor-pointer flex justify-between items-center list-none">
+            <span>Apakah bisa dipakai berulang kali dengan formasi berbeda?</span>
+            <span class="text-sky-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+            Bisa. Anda bebas melakukan ujian ulang kapan saja dengan mengganti jenis formasi (Umum, Cumlaude, Diaspora, Disabilitas, Afirmasi) maupun mode durasi soal.
+          </p>
+        </details>
+
+        <details class="glass-card rounded-2xl p-5 group">
+          <summary class="font-bold text-white cursor-pointer flex justify-between items-center list-none">
+            <span>Apakah aplikasi ini resmi dari BKN / instansi pemerintah?</span>
+            <span class="text-sky-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+            Bukan. Aplikasi <strong>Simulasi CAT SKD CPNS (@cat_skd_bot)</strong> merupakan media latihan simulasi mandiri yang disusun mengacu pada format subtes dan ambang batas SKD untuk membantu persiapan peserta.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA BANNER -->
+  <section class="py-16 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-slate-900 via-sky-950/70 to-indigo-950/70 border border-sky-400/30 text-center space-y-6 shadow-2xl reveal">
+      <div class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+        PERSIAPKAN DIRIMU MENJADI ASN
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white max-w-2xl mx-auto">
+        Mulai Simulasi CAT SKD Sekarang &amp; Dapatkan Sertifikat Hasil Latihanmu
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+        Latih manajemen waktu 100 menit untuk 110 soal TWK, TIU, dan TKP langsung dari akun Telegram Anda.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+        <a href="https://winme.id/jayaraya1/simulasi-cat-skd-cpns-persiapkan-dirimu-menjadi-asn" target="_blank" rel="noopener noreferrer"
+           class="btn-shimmer px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-extrabold text-base shadow-xl shadow-amber-500/25 hover:scale-[1.02] transition">
+          🚀 Akses &amp; Checkout Sekarang di WinMe
+        </a>
+        <a href="#fitur"
+           class="px-7 py-4 rounded-2xl bg-slate-900/90 border border-slate-700 hover:border-sky-400 text-sky-300 font-bold text-base transition">
+          📋 Lihat Rincian Fitur
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 text-center text-xs text-slate-500 space-y-2">
+    <div class="font-bold text-slate-300">Simulasi CAT SKD CPNS • @cat_skd_bot</div>
+    <p>Media latihan simulasi mandiri berbasis Telegram Mini App. Bukan situs/sistem resmi instansi pemerintah.</p>
+  </footer>
+
+  <script>
+    function selectDemoOpt(btn, isCorrect) {
+      document.querySelectorAll('.demo-opt').forEach(el => {
+        el.className = 'demo-opt w-full text-left p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-sky-400/60 text-slate-300 transition';
+      });
+      const fb = document.getElementById('demo-feedback');
+      if (isCorrect) {
+        btn.className = 'demo-opt w-full text-left p-2.5 rounded-xl bg-sky-500/15 border border-sky-400 text-sky-100 font-semibold transition';
+        fb.className = 'text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-2.5';
+        fb.innerHTML = '✅ <strong>Tepat (+5 Poin)!</strong> Gratifikasi yang berhubungan dengan jabatan wajib ditolak dan dilaporkan.';
+      } else {
+        btn.className = 'demo-opt w-full text-left p-2.5 rounded-xl bg-rose-500/15 border border-rose-400 text-rose-100 font-semibold transition';
+        fb.className = 'text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5';
+        fb.innerHTML = '💡 <strong>Belum Tepat (0 Poin).</strong> Kunci jawaban benar adalah <strong>B</strong> sesuai prinsip integritas ASN.';
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
